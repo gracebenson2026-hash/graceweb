@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Athletics Studio — Boutique Fitness &amp; Class Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #05070b; color: #f8fafc; line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .logo { font-weight: 800; font-size: 1.1rem; }
+    .logo span { color: #3b82f6; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; text-decoration: none; }
+    .hero { padding: 2.6rem 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem; align-items: center; }
+    h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.7rem; }
+    .sched-card { background: #111827; border: 1px solid rgba(59,130,246,0.4); border-radius: 14px; padding: 1.25rem; }
+    .class-row { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.7rem; background: rgba(255,255,255,0.04); border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.82rem; }
+    .white-sec { background: #fff; color: #0b0f19; padding: 2.3rem 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+    .plan { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; }
+    @media (max-width: 700px) { .hero, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Pulse <span>Athletics</span></div>
+      <div style="font-size:0.84rem;color:#94a3b8;display:flex;gap:1rem;"><span>Classes</span><span>Coaches</span><span>Memberships</span></div>
+      <a href="#plans" class="btn">Join Studio</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div style="font-size:0.74rem;color:#60a5fa;font-weight:700;margin-bottom:0.5rem;">STRENGTH · CONDITIONING · RECOVERY</div>
+        <h1>Small-Group Training Built For Measurable Progress</h1>
+        <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:1rem;">Book coach-led strength and metabolic sessions online with instant timetable updates.</p>
+        <a href="#plans" class="btn">Claim 7-Day Trial →</a>
+      </div>
+      <div class="sched-card">
+        <div style="font-size:0.75rem;color:#60a5fa;font-weight:700;margin-bottom:0.5rem;">TODAY'S LIVE TIMETABLE</div>
+        <div class="class-row"><span>07:00 AM · Strength Lab</span><button class="btn" style="padding:0.3rem 0.6rem;font-size:0.74rem;" onclick="this.textContent='Booked ✓'">Book</button></div>
+        <div class="class-row"><span>12:30 PM · Core &amp; Mobility</span><button class="btn" style="padding:0.3rem 0.6rem;font-size:0.74rem;" onclick="this.textContent='Booked ✓'">Book</button></div>
+        <div class="class-row"><span>06:00 PM · Athletic Conditioning</span><button class="btn" style="padding:0.3rem 0.6rem;font-size:0.74rem;" onclick="this.textContent='Booked ✓'">Book</button></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="plans" class="white-sec">
+    <div class="wrap">
+      <h2 style="font-size:1.3rem;">Studio Memberships</h2>
+      <div class="grid-3">
+        <div class="plan"><strong>Starter Pass</strong><div style="color:#2563eb;font-weight:800;font-size:1.15rem;margin:0.25rem 0;">£65/mo</div><span style="font-size:0.78rem;color:#64748b;">8 studio classes per month</span></div>
+        <div class="plan"><strong>Unlimited Club</strong><div style="color:#2563eb;font-weight:800;font-size:1.15rem;margin:0.25rem 0;">£115/mo</div><span style="font-size:0.78rem;color:#64748b;">Unlimited classes + recovery</span></div>
+        <div class="plan"><strong>1-on-1 Coaching</strong><div style="color:#2563eb;font-weight:800;font-size:1.15rem;margin:0.25rem 0;">£240/mo</div><span style="font-size:0.78rem;color:#64748b;">Custom nutrition &amp; PT sessions</span></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

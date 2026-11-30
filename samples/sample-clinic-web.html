@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Skin &amp; Wellness — Live Website Sample by Grace Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #07080d; color: #f8fafc; line-height: 1.6; }
+    .sample-banner { background: #2563eb; color: #fff; text-align: center; padding: 0.45rem 1rem; font-size: 0.78rem; font-weight: 600; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .logo span { color: #3b82f6; }
+    nav { display: flex; gap: 1.2rem; font-size: 0.88rem; color: #cbd5e1; }
+    nav a { color: inherit; text-decoration: none; }
+    nav a:hover { color: #60a5fa; }
+    .hero { padding: 3.5rem 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
+    .pill { display: inline-block; background: rgba(37,99,235,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); padding: 0.28rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.9rem; }
+    h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 0.85rem; }
+    .hero p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .btn { display: inline-block; background: #2563eb; color: #fff; padding: 0.7rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+    .btn:hover { background: #1d4ed8; transform: translateY(-2px); }
+    .hero-card { background: #ffffff; color: #0b0f19; border-radius: 16px; padding: 1.5rem; box-shadow: 0 24px 48px rgba(0,0,0,0.5); }
+    .slot { display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 0.6rem; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+    .slot:hover, .slot.active { border-color: #2563eb; background: rgba(37,99,235,0.08); color: #1d4ed8; }
+    .white-sec { background: #ffffff; color: #0b0f19; padding: 3.25rem 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .t-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem; transition: transform 0.2s, border-color 0.2s; }
+    .t-card:hover { transform: translateY(-4px); border-color: #2563eb; }
+    .price { color: #2563eb; font-weight: 800; font-size: 1.1rem; margin: 0.4rem 0; }
+    .toast { margin-top: 0.75rem; font-size: 0.82rem; color: #1d4ed8; font-weight: 600; min-height: 1.2rem; }
+    @media (max-width: 720px) { .hero, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="sample-banner" id="top-sample-banner">LIVE SAMPLE BUILT BY GRACE WEB — Aurelia Skin &amp; Wellness Studio</div>
+  <script>if (window.self !== window.top) { document.getElementById("top-sample-banner").style.display = "none"; }</script>
+  <div class="container">
+    <header>
+      <div class="logo">Aurelia <span>Studio</span></div>
+      <nav>
+        <a href="#treatments">Treatments</a>
+        <a href="#book">Instant Booking</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">London Aesthetics Clinic · Sample Website</span>
+        <h1>Modern Skin Care Backed By Effortless Online Booking</h1>
+        <p>This live sample demonstrates how Grace Web pairs a high-contrast black-and-white website with an instant treatment picker and automated client booking confirmation.</p>
+        <a href="#treatments" class="btn">Explore Treatments</a>
+      </div>
+      <div class="hero-card" id="book">
+        <h3 style="margin-bottom:0.25rem;">Quick Appointment Check</h3>
+        <p style="font-size:0.82rem;color:#475569;margin-bottom:0.75rem;">Click a treatment below to simulate booking availability:</p>
+        <div class="slot active" onclick="pickSlot(this, 'HydraGlow Facial — £85')"><span>HydraGlow Facial</span><span>£85</span></div>
+        <div class="slot" onclick="pickSlot(this, 'Skin Consultation — £25')"><span>Skin Consultation</span><span>£25</span></div>
+        <div class="slot" onclick="pickSlot(this, 'Barrier Repair Peel — £110')"><span>Barrier Repair Peel</span><span>£110</span></div>
+        <button class="btn" style="width:100%;margin-top:0.9rem;" onclick="confirmDemo()">Reserve Demo Slot</button>
+        <div id="demo-toast" class="toast">Selected: HydraGlow Facial — £85</div>
+      </div>
+    </section>
+  </div>
+
+  <section id="treatments" class="white-sec">
+    <div class="container">
+      <h2>Popular Clinic Services</h2>
+      <div class="grid-3">
+        <div class="t-card">
+          <h4>HydraGlow Facial</h4>
+          <div class="price">£85</div>
+          <p style="font-size:0.84rem;color:#475569;">Deep cleansing, hydration infusion, and LED recovery.</p>
+        </div>
+        <div class="t-card">
+          <h4>1-on-1 Skin Mapping</h4>
+          <div class="price">£25</div>
+          <p style="font-size:0.84rem;color:#475569;">Personalized routine plan with follow-up email guide.</p>
+        </div>
+        <div class="t-card">
+          <h4>Barrier Repair Peel</h4>
+          <div class="price">£110</div>
+          <p style="font-size:0.84rem;color:#475569;">Gentle resurfacing treatment with automated aftercare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentChoice = "HydraGlow Facial — £85";
+    function pickSlot(el, label) {
+      document.querySelectorAll(".slot").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+      currentChoice = label;
+      document.getElementById("demo-toast").textContent = "Selected: " + label;
+    }
+    function confirmDemo() {
+      document.getElementById("demo-toast").textContent = "✓ Demo slot reserved for " + currentChoice + " (WhatsApp + Email trigger ready)";
+    }
+  </script>
+</body>
+</html>

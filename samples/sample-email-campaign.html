@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Roast Coffee — Email Marketing &amp; Automation Sample by Grace Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #07080d; color: #f8fafc; line-height: 1.6; }
+    .banner { background: #2563eb; color: #fff; text-align: center; padding: 0.45rem 1rem; font-size: 0.78rem; font-weight: 600; }
+    .wrap { max-width: 980px; margin: 2rem auto; padding: 0 1.25rem; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.5rem; align-items: start; }
+    .panel { background: #111521; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 1.25rem; }
+    .step-btn { width: 100%; text-align: left; background: #171d2d; border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; padding: 0.85rem; border-radius: 10px; margin-bottom: 0.65rem; cursor: pointer; transition: all 0.2s; }
+    .step-btn:hover, .step-btn.active { border-color: #3b82f6; background: rgba(37,99,235,0.18); }
+    .step-btn strong { display: block; font-size: 0.9rem; color: #fff; }
+    .step-btn span { font-size: 0.78rem; color: #94a3b8; }
+    .email-frame { background: #ffffff; color: #0b0f19; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.45); }
+    .email-head { background: #f1f5f9; padding: 0.9rem 1.2rem; border-bottom: 1px solid #e2e8f0; font-size: 0.82rem; color: #475569; }
+    .email-body { padding: 1.5rem; }
+    .email-hero { background: #07080d; color: #fff; padding: 1.35rem; border-radius: 10px; margin-bottom: 1rem; }
+    .cta { display: inline-block; background: #2563eb; color: #fff; padding: 0.65rem 1.15rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.85rem; margin-top: 0.75rem; }
+    .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; font-size: 0.78rem; }
+    @media (max-width: 740px) { .wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">LIVE EMAIL MARKETING &amp; AUTOMATION SAMPLE BY GRACE WEB — Velvet Roast Coffee UK</div>
+  <div class="wrap">
+    <div class="panel">
+      <h2 style="font-size:1.15rem;margin-bottom:0.4rem;">Interactive Email Flow</h2>
+      <p style="font-size:0.84rem;color:#94a3b8;margin-bottom:1rem;">Click each automated stage to preview the live email template sent to subscribers:</p>
+
+      <button class="step-btn active" onclick="showEmail(0, this)">
+        <strong>Email 01 · Instant Welcome (0 mins)</strong>
+        <span>Sent automatically on signup · 61% Open Rate</span>
+      </button>
+      <button class="step-btn" onclick="showEmail(1, this)">
+        <strong>Email 02 · Abandoned Cart Recovery (+2 hrs)</strong>
+        <span>Triggered when checkout is incomplete · 19% Recovery</span>
+      </button>
+      <button class="step-btn" onclick="showEmail(2, this)">
+        <strong>Email 03 · VIP Restock Campaign (Broadcast)</strong>
+        <span>Monthly campaign template · 42% Click-to-Open</span>
+      </button>
+    </div>
+
+    <div class="email-frame">
+      <div class="email-head">
+        <div><strong>From:</strong> Velvet Roast UK &lt;hello@velvetroast.co.uk&gt;</div>
+        <div><strong>Subject:</strong> <span id="em-subject">Welcome to Velvet Roast — Here is 15% Off Your First Bag</span></div>
+      </div>
+      <div class="email-body">
+        <div class="email-hero">
+          <div style="font-size:0.74rem;color:#60a5fa;font-weight:700;text-transform:uppercase;margin-bottom:0.35rem;" id="em-tag">Automated Welcome Flow</div>
+          <h3 id="em-title" style="font-size:1.25rem;margin-bottom:0.35rem;">Freshly Roasted Beans, Delivered To Your Door</h3>
+          <p id="em-sub" style="font-size:0.86rem;color:#cbd5e1;">Thanks for joining our roast club. Use code WELCOME15 at checkout.</p>
+          <a href="javascript:void(0)" class="cta" id="em-cta">Claim 15% Off Now →</a>
+        </div>
+        <p id="em-copy" style="font-size:0.88rem;color:#334155;">
+          Every batch is small-batch roasted in Manchester and dispatched within 24 hours. Reply to this email anytime for brew recommendations.
+        </p>
+        <div class="metrics">
+          <div><strong id="m-open">61.2%</strong><br/><span style="color:#64748b;">Open Rate</span></div>
+          <div><strong id="m-ctr">18.4%</strong><br/><span style="color:#64748b;">Click Rate</span></div>
+          <div><strong id="m-rev">£1,840</strong><br/><span style="color:#64748b;">Attributed Sales</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const emails = [
+      {
+        subject: "Welcome to Velvet Roast — Here is 15% Off Your First Bag",
+        tag: "Automated Welcome Flow",
+        title: "Freshly Roasted Beans, Delivered To Your Door",
+        sub: "Thanks for joining our roast club. Use code WELCOME15 at checkout.",
+        cta: "Claim 15% Off Now →",
+        copy: "Every batch is small-batch roasted in Manchester and dispatched within 24 hours. Reply to this email anytime for brew recommendations.",
+        open: "61.2%", ctr: "18.4%", rev: "£1,840"
+      },
+      {
+        subject: "You left your House Espresso in the basket ☕",
+        tag: "Abandoned Cart Automation",
+        title: "Still Thinking About Your Morning Roast?",
+        sub: "Your selected beans are still reserved—complete checkout in 1 click.",
+        cta: "Complete My Order →",
+        copy: "This automated reminder triggers 2 hours after a visitor leaves checkout, recovering 19% of missed orders automatically.",
+        open: "54.0%", ctr: "24.6%", rev: "£1,490"
+      },
+      {
+        subject: "Early Access: Autumn Single-Origin Drop is Live",
+        tag: "Branded Campaign Broadcast",
+        title: "Limited Ethiopian Micro-Lot Now Open For Subscribers",
+        sub: "48-hour subscriber early access before general release.",
+        cta: "Shop The Drop →",
+        copy: "Clean mobile-first campaign layout designed by Grace Web for crisp rendering across Gmail, Apple Mail, and Outlook.",
+        open: "48.7%", ctr: "16.9%", rev: "£2,310"
+      }
+    ];
+    function showEmail(idx, btn) {
+      document.querySelectorAll(".step-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = emails[idx];
+      document.getElementById("em-subject").textContent = d.subject;
+      document.getElementById("em-tag").textContent = d.tag;
+      document.getElementById("em-title").textContent = d.title;
+      document.getElementById("em-sub").textContent = d.sub;
+      document.getElementById("em-cta").textContent = d.cta;
+      document.getElementById("em-copy").textContent = d.copy;
+      document.getElementById("m-open").textContent = d.open;
+      document.getElementById("m-ctr").textContent = d.ctr;
+      document.getElementById("m-rev").textContent = d.rev;
+    }
+  </script>
+</body>
+</html>

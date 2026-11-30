@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Roast Roastery — Specialty Coffee Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #0c0a09; color: #fafaf9; line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand span { color: #d97706; }
+    nav { display: flex; gap: 1.15rem; font-size: 0.85rem; color: #d6d3d1; }
+    .btn { display: inline-block; background: #d97706; color: #fff; padding: 0.65rem 1.15rem; border-radius: 8px; font-weight: 700; font-size: 0.84rem; border: none; cursor: pointer; text-decoration: none; }
+    .hero { padding: 2.75rem 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.75rem; align-items: center; }
+    .tag { display: inline-block; background: rgba(217,119,6,0.18); color: #fbbf24; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.75rem; }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .hero p { color: #a8a29e; font-size: 0.9rem; margin-bottom: 1.1rem; }
+    .bag-card { background: linear-gradient(145deg, #1c1917, #292524); border: 1px solid rgba(251,191,36,0.28); border-radius: 16px; padding: 1.35rem; }
+    .light-sec { background: #fafaf9; color: #1c1917; padding: 2.5rem 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.2rem; }
+    .prod { background: #fff; border: 1px solid #e7e5e4; border-radius: 12px; padding: 1rem; }
+    .prod-swatch { height: 76px; border-radius: 8px; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 0.82rem; }
+    @media (max-width: 700px) { .hero, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Velvet <span>Roast</span></div>
+      <nav><span>Single Origin</span><span>Subscriptions</span><span>Wholesale</span></nav>
+      <button class="btn" onclick="alert('Added House Espresso (£14) to Demo Cart')">Shop Coffee</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="tag">SMALL-BATCH MANCHESTER ROASTERY</span>
+        <h1>Freshly Roasted Specialty Coffee Delivered Weekly</h1>
+        <p>Ethically sourced Arabica beans roasted every Tuesday and dispatched within 24 hours across the UK.</p>
+        <a href="#roasts" class="btn">Explore Seasonal Roasts →</a>
+      </div>
+      <div class="bag-card">
+        <div style="font-size:0.75rem;color:#fbbf24;font-weight:700;margin-bottom:0.35rem;">BESTSELLER SUBSCRIPTION</div>
+        <h3 style="margin-bottom:0.35rem;">House Espresso Blend</h3>
+        <p style="font-size:0.82rem;color:#d6d3d1;margin-bottom:0.85rem;">Notes of dark cocoa, roasted hazelnut &amp; caramel crema.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:1.2rem;">£14.00 / 250g</strong>
+          <button class="btn" onclick="this.textContent='Added ✓'">Add To Bag</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="roasts" class="light-sec">
+    <div class="wrap">
+      <h2 style="font-size:1.35rem;">Current Roastery Drops</h2>
+      <div class="grid-3">
+        <div class="prod">
+          <div class="prod-swatch" style="background:linear-gradient(135deg,#78350f,#b45309);">ETHIOPIA YIRGACHEFFE</div>
+          <h4>Floral Pour-Over</h4>
+          <p style="font-size:0.8rem;color:#57534e;margin:0.25rem 0 0.5rem;">Bergamot, jasmine &amp; sweet peach.</p>
+          <strong>£15.50</strong>
+        </div>
+        <div class="prod">
+          <div class="prod-swatch" style="background:linear-gradient(135deg,#292524,#57534e);">COLOMBIA HUILA</div>
+          <h4>All-Day Filter</h4>
+          <p style="font-size:0.8rem;color:#57534e;margin:0.25rem 0 0.5rem;">Milk chocolate, red plum &amp; honey.</p>
+          <strong>£14.00</strong>
+        </div>
+        <div class="prod">
+          <div class="prod-swatch" style="background:linear-gradient(135deg,#1c1917,#92400e);">DECAF SUGAR CANE</div>
+          <h4>Evening Espresso</h4>
+          <p style="font-size:0.8rem;color:#57534e;margin:0.25rem 0 0.5rem;">Smooth toffee without the caffeine.</p>
+          <strong>£13.50</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

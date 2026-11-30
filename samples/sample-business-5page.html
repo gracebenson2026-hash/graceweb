@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline Logistics UK — 5-Page Business Site Sample by Grace Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #07080d; color: #f8fafc; line-height: 1.6; }
+    .banner { background: #2563eb; color: #fff; text-align: center; padding: 0.45rem 1rem; font-size: 0.78rem; font-weight: 600; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tab { background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); padding: 0.4rem 0.85rem; border-radius: 7px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .page-view { margin: 2rem 0; background: #ffffff; color: #0b0f19; border-radius: 16px; padding: 2rem; min-height: 300px; }
+    .quote-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; margin-top: 1rem; }
+    select, input { padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 7px; font-family: inherit; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 0.65rem 1.15rem; border-radius: 7px; font-weight: 700; cursor: pointer; }
+    @media (max-width: 700px) { .quote-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner" id="top-sample-banner">LIVE 5-PAGE CORPORATE SITE SAMPLE BY GRACE WEB — Northline Logistics UK</div>
+  <script>if (window.self !== window.top) { document.getElementById("top-sample-banner").style.display = "none"; }</script>
+  <div class="container">
+    <header>
+      <strong style="font-size:1.1rem;">Northline <span style="color:#3b82f6;">Logistics</span></strong>
+      <div class="tabs">
+        <button class="tab active" onclick="openPage(0, this)">1. Home</button>
+        <button class="tab" onclick="openPage(1, this)">2. Fleet</button>
+        <button class="tab" onclick="openPage(2, this)">3. Routes</button>
+        <button class="tab" onclick="openPage(3, this)">4. Tracking</button>
+        <button class="tab" onclick="openPage(4, this)">5. Quote</button>
+      </div>
+    </header>
+
+    <div class="page-view" id="page-stage"></div>
+  </div>
+
+  <script>
+    const pages = [
+      `<h2>Page 1: Home — Express UK Freight &amp; Same-Day Dispatch</h2>
+       <p style="color:#475569;margin:0.75rem 0;">Built as a clean 5-page business site structure (£400 base tier), featuring fast navigation across Home, Fleet, Routes, Tracking, and Live Quote Estimation.</p>
+       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.85rem;margin-top:1.25rem;">
+         <div style="background:#f8fafc;padding:1rem;border-radius:10px;border:1px solid #e2e8f0;"><strong>99.2% On-Time</strong><div style="font-size:0.8rem;color:#64748b;">Verified UK SLA</div></div>
+         <div style="background:#f8fafc;padding:1rem;border-radius:10px;border:1px solid #e2e8f0;"><strong>1.1s Load</strong><div style="font-size:0.8rem;color:#64748b;">Optimized Speed</div></div>
+         <div style="background:#2563eb;color:#fff;padding:1rem;border-radius:10px;"><strong>3.4x Quotes</strong><div style="font-size:0.8rem;color:#dbeafe;">CRM Integrated</div></div>
+       </div>`,
+      `<h2>Page 2: Fleet — Dedicated Vans &amp; Temperature-Controlled HGVs</h2>
+       <p style="color:#475569;margin:0.75rem 0;">Showcase of 48 GPS-tracked vehicles serving London, Birmingham, Manchester, and Leeds daily.</p>`,
+      `<h2>Page 3: UK &amp; Cross-Channel Routes</h2>
+       <p style="color:#475569;margin:0.75rem 0;">Overnight pallet hubs connecting major UK distribution centres with automated dispatch updates.</p>`,
+      `<h2>Page 4: Live Parcel &amp; Pallet Tracking Portal</h2>
+       <p style="color:#475569;margin:0.75rem 0;">Connected via webhook integration to send automatic SMS and email delivery alerts to clients.</p>`,
+      `<h2>Page 5: Instant Route Quote Estimator</h2>
+       <p style="color:#475569;">Try the interactive freight estimator built for Northline:</p>
+       <div class="quote-row">
+         <select id="dist"><option value="85">Regional (Under 80 miles) — £85</option><option value="165">National Same-Day — £165</option></select>
+         <input id="pallets" type="number" min="1" value="2" placeholder="Pallets" />
+         <button class="btn" onclick="calcQuote()">Estimate</button>
+       </div>
+       <div id="q-out" style="margin-top:0.85rem;font-weight:700;color:#2563eb;"></div>`
+    ];
+    function openPage(idx, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("page-stage").innerHTML = pages[idx];
+    }
+    function calcQuote() {
+      const base = Number(document.getElementById("dist").value);
+      const pal = Math.max(1, Number(document.getElementById("pallets").value || 1));
+      document.getElementById("q-out").textContent = "Estimated Freight Rate: £" + (base + (pal - 1) * 35);
+    }
+    openPage(0, document.querySelector(".tab"));
+  </script>
+</body>
+</html>

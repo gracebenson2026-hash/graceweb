@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Mayfair Properties — Prime UK Real Estate Advisory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #07090e; color: #f8fafc; line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .logo { font-weight: 800; font-size: 1.1rem; }
+    .logo span { color: #3b82f6; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; text-decoration: none; }
+    .hero { padding: 2.6rem 0; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.5rem; align-items: center; }
+    h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.7rem; }
+    .listing-card { background: #fff; color: #0b0f19; border-radius: 14px; overflow: hidden; }
+    .listing-img { height: 120px; background: linear-gradient(135deg, #1e293b, #2563eb); display: flex; align-items: flex-end; padding: 0.85rem; color: #fff; font-weight: 700; font-size: 0.85rem; }
+    .white-sec { background: #f8fafc; color: #0b0f19; padding: 2.4rem 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.1rem; }
+    .prop { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; }
+    @media (max-width: 700px) { .hero, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Apex <span>Mayfair</span></div>
+      <div style="font-size:0.84rem;color:#94a3b8;display:flex;gap:1rem;"><span>Buy</span><span>Lettings</span><span>Valuation</span></div>
+      <a href="#listings" class="btn">Book Viewing</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div style="font-size:0.74rem;color:#60a5fa;font-weight:700;margin-bottom:0.5rem;">PRIME LONDON RESIDENTIAL &amp; ADVISORY</div>
+        <h1>Curated London Homes &amp; Investment Portfolios</h1>
+        <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:1rem;">Private off-market access across Mayfair, Kensington, and Canary Wharf with instant viewing bookings.</p>
+        <a href="#listings" class="btn">View Featured Properties →</a>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img">Featured · Grosvenor Square Penthouse</div>
+        <div style="padding:1rem;">
+          <div style="font-size:1.15rem;font-weight:800;color:#2563eb;">£1,850,000</div>
+          <div style="font-size:0.8rem;color:#475569;margin:0.25rem 0 0.75rem;">3 Bed · 2,140 sq ft · Private Terrace</div>
+          <button class="btn" style="width:100%;" onclick="this.textContent='Viewing Requested ✓'">Request Private Viewing</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="listings" class="white-sec">
+    <div class="wrap">
+      <h2 style="font-size:1.3rem;">Latest Market Availability</h2>
+      <div class="grid-3">
+        <div class="prop"><strong>Chelsea Townhouse</strong><div style="color:#2563eb;font-weight:700;margin:0.25rem 0;">£1,240,000</div><span style="font-size:0.78rem;color:#64748b;">4 Bedrooms · Garden</span></div>
+        <div class="prop"><strong>Shoreditch Loft</strong><div style="color:#2563eb;font-weight:700;margin:0.25rem 0;">£795,000</div><span style="font-size:0.78rem;color:#64748b;">2 Bedrooms · Balcony</span></div>
+        <div class="prop"><strong>Canary Wharf Suite</strong><div style="color:#2563eb;font-weight:700;margin:0.25rem 0;">£640,000</div><span style="font-size:0.78rem;color:#64748b;">2 Bedrooms · Concierge</span></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

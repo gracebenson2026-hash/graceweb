@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="Grace Web Logo">
+  <defs>
+    <linearGradient id="gwBlueGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <!-- Browser-framed G monogram mark -->
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="url(#gwBlueGrad)"/>
+  <rect x="3" y="5" width="38" height="38" rx="10" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <!-- Minimalist browser top dots -->
+  <circle cx="11" cy="12" r="1.5" fill="rgba(255,255,255,0.75)"/>
+  <circle cx="16" cy="12" r="1.5" fill="rgba(255,255,255,0.45)"/>
+  <circle cx="21" cy="12" r="1.5" fill="rgba(255,255,255,0.45)"/>
+  <line x1="7" y1="16.5" x2="37" y2="16.5" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Stylized G + code bracket -->
+  <path d="M27.5 23.8C26.2 22.4 24.3 21.6 22.1 21.6C17.8 21.6 14.5 24.8 14.5 29C14.5 33.2 17.8 36.4 22.2 36.4C26.1 36.4 29 33.9 29.4 30.1H22.4V27.6H32.2V29.3C32.2 35.1 28 39 22.1 39C16.2 39 11.7 34.7 11.7 29C11.7 23.3 16.2 19 22.1 19C25.2 19 28 20.1 29.9 22.1L27.5 23.8Z" fill="#FFFFFF"/>
+  <!-- Wordmark -->
+  <text x="54" y="25" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em" fill="#FFFFFF">Grace <tspan fill="#3B82F6">Web</tspan></text>
+  <text x="54" y="38.5" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.14em" fill="#94A3B8">WEB · EMAIL · BOOKINGS</text>
+</svg>

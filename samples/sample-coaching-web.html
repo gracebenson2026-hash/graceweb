@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klara Executive Coaching — Leadership &amp; Business Advisory</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #ffffff; color: #0f172a; line-height: 1.55; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid #e2e8f0; }
+    .logo { font-weight: 800; font-size: 1.1rem; }
+    .logo span { color: #2563eb; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 0.62rem 1.15rem; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; text-decoration: none; }
+    .hero { padding: 2.75rem 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.75rem; align-items: center; }
+    .pill { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.75rem; }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .book-box { background: #0b0f19; color: #fff; border-radius: 16px; padding: 1.35rem; }
+    .slot { padding: 0.55rem 0.75rem; border-radius: 8px; background: #171d2c; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 0.5rem; font-size: 0.82rem; display: flex; justify-content: space-between; cursor: pointer; }
+    .slot.active { border-color: #3b82f6; background: rgba(37,99,235,0.22); }
+    .dark-band { background: #0b0f19; color: #fff; padding: 2.5rem 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.15rem; }
+    .card { background: #131926; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.1rem; }
+    @media (max-width: 700px) { .hero, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Klara <span>Advisory</span></div>
+      <div style="font-size:0.84rem;color:#475569;display:flex;gap:1rem;"><span>Programs</span><span>Results</span><span>Book Call</span></div>
+      <a href="#book" class="btn">Book Strategy Call</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">EXECUTIVE COACHING &amp; LEADERSHIP</span>
+        <h1>Scale Your Leadership Team Without Burning Out</h1>
+        <p style="color:#475569;font-size:0.9rem;margin-bottom:1.1rem;">Practical 1-on-1 advisory for UK founders transitioning from hands-on operators to confident CEOs.</p>
+        <a href="#book" class="btn">Reserve 20-Min Discovery (£5) →</a>
+      </div>
+      <div class="book-box" id="book">
+        <div style="font-size:0.74rem;color:#60a5fa;font-weight:700;margin-bottom:0.3rem;">INSTANT CALENDAR</div>
+        <h3 style="margin-bottom:0.75rem;">Select Consultation Tier</h3>
+        <div class="slot active" onclick="pick(this)"><span>Discovery Consult</span><strong>£5</strong></div>
+        <div class="slot" onclick="pick(this)"><span>Executive Audit (45m)</span><strong>£45</strong></div>
+        <div class="slot" onclick="pick(this)"><span>90-Day Roadmap</span><strong>£120</strong></div>
+        <button class="btn" style="width:100%;margin-top:0.45rem;" onclick="this.textContent='Slot Reserved ✓'">Confirm Time Slot</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="dark-band">
+    <div class="wrap">
+      <h2 style="font-size:1.35rem;">Client Outcomes</h2>
+      <div class="grid-3">
+        <div class="card"><strong style="color:#60a5fa;font-size:1.3rem;">3.1x</strong><p style="font-size:0.8rem;color:#cbd5e1;margin-top:0.3rem;">Increase in paid strategy sessions booked online.</p></div>
+        <div class="card"><strong style="color:#60a5fa;font-size:1.3rem;">12 hrs</strong><p style="font-size:0.8rem;color:#cbd5e1;margin-top:0.3rem;">Saved weekly through automated intake &amp; follow-ups.</p></div>
+        <div class="card"><strong style="color:#60a5fa;font-size:1.3rem;">42+</strong><p style="font-size:0.8rem;color:#cbd5e1;margin-top:0.3rem;">UK directors coached across tech and finance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function pick(el) {
+      document.querySelectorAll(".slot").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+    }
+  </script>
+</body>
+</html>

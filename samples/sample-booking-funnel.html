@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klara Studio Coaching — Live Booking Funnel Sample by Grace Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #07080d; color: #f8fafc; line-height: 1.6; }
+    .banner { background: #2563eb; color: #fff; text-align: center; padding: 0.45rem 1rem; font-size: 0.78rem; font-weight: 600; }
+    .container { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+    .card { background: #ffffff; color: #0b0f19; border-radius: 16px; padding: 1.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; box-shadow: 0 24px 54px rgba(0,0,0,0.45); }
+    .tier { border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.85rem; margin-bottom: 0.65rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+    .tier:hover, .tier.active { border-color: #2563eb; background: rgba(37,99,235,0.06); }
+    .times { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.55rem; margin: 0.75rem 0 1rem; }
+    .time-btn { padding: 0.55rem; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .time-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn { width: 100%; background: #07080d; color: #fff; border: none; padding: 0.8rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .btn:hover { background: #2563eb; }
+    .result { margin-top: 0.85rem; padding: 0.75rem; border-radius: 8px; background: #eff6ff; color: #1d4ed8; font-size: 0.84rem; font-weight: 600; display: none; }
+    @media (max-width: 720px) { .card { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">LIVE BOOKING SYSTEM SAMPLE BY GRACE WEB — Klara Studio Coaching</div>
+  <div class="container">
+    <div class="card">
+      <div>
+        <span style="font-size:0.75rem;font-weight:700;color:#2563eb;text-transform:uppercase;">Step 1 · Select Session</span>
+        <h2 style="margin:0.3rem 0 0.85rem;font-size:1.35rem;">Book With Klara Studio</h2>
+        <div class="tier active" onclick="selectTier(this, 'Paid Discovery Consult (£5)', 5)">
+          <div><strong>Discovery Consultation</strong><div style="font-size:0.78rem;color:#64748b;">20-minute strategy call</div></div>
+          <strong style="color:#2563eb;">£5</strong>
+        </div>
+        <div class="tier" onclick="selectTier(this, '1-on-1 Brand Audit (£45)', 45)">
+          <div><strong>1-on-1 Brand Audit</strong><div style="font-size:0.78rem;color:#64748b;">45-minute deep dive</div></div>
+          <strong style="color:#2563eb;">£45</strong>
+        </div>
+        <div class="tier" onclick="selectTier(this, 'Full Launch Sprint (£120)', 120)">
+          <div><strong>Full Launch Sprint</strong><div style="font-size:0.78rem;color:#64748b;">90-minute action workshop</div></div>
+          <strong style="color:#2563eb;">£120</strong>
+        </div>
+      </div>
+
+      <div>
+        <span style="font-size:0.75rem;font-weight:700;color:#2563eb;text-transform:uppercase;">Step 2 · Pick Time &amp; Confirm</span>
+        <h3 style="margin:0.3rem 0 0.5rem;">Available UK Time Slots</h3>
+        <div class="times">
+          <button class="time-btn active" onclick="selectTime(this, 'Tue 10:00 AM')">Tue 10:00 AM</button>
+          <button class="time-btn" onclick="selectTime(this, 'Tue 02:30 PM')">Tue 02:30 PM</button>
+          <button class="time-btn" onclick="selectTime(this, 'Wed 11:00 AM')">Wed 11:00 AM</button>
+          <button class="time-btn" onclick="selectTime(this, 'Thu 04:00 PM')">Thu 04:00 PM</button>
+        </div>
+        <div style="padding:0.8rem;background:#f8fafc;border-radius:8px;margin-bottom:0.9rem;font-size:0.86rem;">
+          Selected: <strong id="bk-summary">Paid Discovery Consult (£5) · Tue 10:00 AM</strong>
+        </div>
+        <button class="btn" onclick="bookDemo()">Confirm Demo Booking</button>
+        <div id="bk-result" class="result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let chosenTier = "Paid Discovery Consult (£5)";
+    let chosenTime = "Tue 10:00 AM";
+    function updateSummary() {
+      document.getElementById("bk-summary").textContent = chosenTier + " · " + chosenTime;
+    }
+    function selectTier(el, name) {
+      document.querySelectorAll(".tier").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      chosenTier = name;
+      updateSummary();
+    }
+    function selectTime(el, time) {
+      document.querySelectorAll(".time-btn").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      chosenTime = time;
+      updateSummary();
+    }
+    function bookDemo() {
+      const box = document.getElementById("bk-result");
+      box.style.display = "block";
+      box.textContent = "✓ Calendar invite & automated reminder simulated for " + chosenTier + " at " + chosenTime + ".";
+    }
+  </script>
+</body>
+</html>
